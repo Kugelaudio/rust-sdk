@@ -417,7 +417,7 @@ mod tests {
     #[test]
     fn url_switches_scheme_and_adds_metadata() {
         let url = ws_url(
-            "https://api.kugelaudio.com/",
+            "https://api.elbic.com/",
             "/ws/tts",
             &[("api_key", "k&1"), ("model_id", "kugel-3.5")],
         )

@@ -9,7 +9,7 @@ sessions), voices, pronunciation dictionaries and speech enhancement.
 - Typed requests, responses and errors.
 
 Documentation: [docs.rs/kugelaudio](https://docs.rs/kugelaudio) and
-[docs.kugelaudio.com](https://docs.kugelaudio.com).
+[docs.elbic.com](https://docs.elbic.com).
 
 ## Install
 
@@ -24,7 +24,7 @@ Minimum supported Rust version: 1.89.
 
 ## Quickstart
 
-Create an API key in the [dashboard](https://www.kugelaudio.com/dashboard)
+Create an API key in the [dashboard](https://www.elbic.com/dashboard)
 and export it as `KUGELAUDIO_API_KEY`.
 
 ```rust
@@ -211,7 +211,7 @@ while let Some(chunk) = out.next().await {
 
 ## Regions
 
-The default endpoint `api.kugelaudio.com` is geo-routed. To pin traffic to the
+The default endpoint `api.elbic.com` is geo-routed. To pin traffic to the
 EU, prefix the key with `eu-` (the SDK strips it) or set the region; an
 explicit API URL wins over both:
 

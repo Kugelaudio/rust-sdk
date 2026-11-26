@@ -23,9 +23,9 @@ use crate::resources::{
 use crate::streaming::ws::WsConn;
 
 /// The canonical, geo-routed API.
-pub const DEFAULT_API_URL: &str = "https://api.kugelaudio.com";
+pub const DEFAULT_API_URL: &str = "https://api.elbic.com";
 /// The direct EU endpoint.
-pub const EU_API_URL: &str = "https://api.eu.kugelaudio.com";
+pub const EU_API_URL: &str = "https://api.eu.elbic.com";
 /// Default request timeout.
 pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(60);
 /// Default interval of keepalive pings on the pooled `/ws/tts` socket.
@@ -36,7 +36,7 @@ const HTTP_KEEPALIVE: Duration = Duration::from_secs(50);
 
 /// A deployment region hint.
 ///
-/// Only [`Region::Eu`] has a dedicated endpoint (`api.eu.kugelaudio.com`);
+/// Only [`Region::Eu`] has a dedicated endpoint (`api.eu.elbic.com`);
 /// `us` and `global` are accepted compatibility hints for the canonical API.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Region {
@@ -158,7 +158,7 @@ impl fmt::Debug for KugelAudioBuilder {
 
 impl KugelAudioBuilder {
     /// API base URL. Takes precedence over [`region`](Self::region) and any
-    /// key prefix (default `https://api.kugelaudio.com`).
+    /// key prefix (default `https://api.elbic.com`).
     pub fn api_url(mut self, api_url: impl Into<String>) -> Self {
         self.api_url = Some(api_url.into());
         self
@@ -190,7 +190,7 @@ impl KugelAudioBuilder {
     }
 
     /// Opt in or out of anonymous client-error diagnostics. Unset, they are on
-    /// only for the hosted `*.kugelaudio.com` API. The `KUGELAUDIO_TELEMETRY`
+    /// only for the hosted `*.elbic.com` (or `*.kugelaudio.com`) API. The `KUGELAUDIO_TELEMETRY`
     /// environment variable (`1/true/on/yes` or `0/false/off/no`) overrides
     /// this in both directions. Reports never contain text, audio, URLs, keys
     /// or error messages.
@@ -204,7 +204,7 @@ impl KugelAudioBuilder {
         if self.api_key.trim().is_empty() {
             return Err(Error::validation(
                 "KugelAudio API key is missing. Pass it to KugelAudio::new(..). Get a key at \
-                 https://www.kugelaudio.com/dashboard.",
+                 https://www.elbic.com/dashboard.",
             ));
         }
         let (api_key, key_region) = parse_api_key(&self.api_key);

@@ -37,7 +37,7 @@ impl Sender for NoSender {
 }
 
 fn reporter() -> Diagnostics {
-    let config = DiagnosticsConfig::resolve("https://api.kugelaudio.com", Some(true), None, vec![]);
+    let config = DiagnosticsConfig::resolve("https://api.elbic.com", Some(true), None, vec![]);
     Diagnostics::with_version(config, Arc::new(NoSender), GOLDEN_VERSION)
 }
 

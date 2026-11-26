@@ -739,7 +739,7 @@ mod tests {
 
     fn reporter(sender: Arc<FakeSender>) -> Diagnostics {
         let config = DiagnosticsConfig::resolve(
-            "https://api.kugelaudio.com",
+            "https://api.elbic.com",
             Some(true),
             None,
             vec![("Authorization".into(), "Bearer k".into())],
@@ -810,7 +810,7 @@ mod tests {
             "1"
         );
         let (url, headers, _) = &calls[0];
-        assert_eq!(url, "https://api.kugelaudio.com/v1/sdk-diagnostics");
+        assert_eq!(url, "https://api.elbic.com/v1/sdk-diagnostics");
         assert!(headers.contains(&("Authorization".into(), "Bearer k".into())));
     }
 
